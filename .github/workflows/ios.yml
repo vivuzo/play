@@ -6,6 +6,7 @@ permissions: { contents: read }
 concurrency: { group: "ios-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   chuan-bi:
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private   # kho riêng tư: máy macOS tốn tiền, chỉ dựng khi bấm tay
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

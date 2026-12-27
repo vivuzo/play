@@ -1,4 +1,5 @@
 name: Windows
+# Chạy trên máy của anh Sơn khi kho riêng tư và có biến MAY_WINDOWS, MAY_LINUX; không thì chạy trên GitHub. Xem docs/MAY-DUNG.md trong kho studioflow.
 on:
   push: { branches: [main], paths-ignore: ["android/**", "**.md"] }
   workflow_dispatch:
@@ -6,7 +7,7 @@ permissions: { contents: read }
 concurrency: { group: "win-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   windows:
-    runs-on: windows-latest
+    runs-on: ${{ github.event.repository.private && vars.MAY_WINDOWS || 'windows-latest' }}
     timeout-minutes: 50
     defaults: { run: { shell: bash } }
     steps:
@@ -20,17 +21,32 @@ jobs:
           npx electron-builder --win dir --x64 --publish never
           M="/c/Program Files (x86)/NSIS/makensis.exe"; [ -f "$M" ] || choco install nsis -y --no-progress
           python build/dong-goi.py "C:/Program Files (x86)/NSIS/makensis.exe"
+      - name: Chép bộ cài vào ổ D
+        if: runner.environment == 'self-hosted'
+        shell: pwsh
+        env: { THU_MUC: "${{ vars.THU_MUC_BAN_CAI || 'D:/UngDung/Ban-cai' }}" }
+        run: |
+          $to = Join-Path $env:THU_MUC "Trong-Veo\$((Get-Content package.json -Raw | ConvertFrom-Json).version)"
+          New-Item $to -ItemType Directory -Force | Out-Null
+          Get-ChildItem dist/*-setup.exe | ForEach-Object { Copy-Item $_ $to -Force; "$((Get-FileHash $_).Hash)  $($_.Name)  ->  $to" }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: runner.environment == 'github-hosted'
         with: { name: TrongVeo-Windows, path: dist/*-setup.exe }
+      - name: Bấm thử bản vừa dựng, không cài
+        if: runner.environment == 'self-hosted'   # dữ liệu thử nằm ở thư mục tạm riêng, không đụng Trong Veo đang dùng
+        run: |
+          export PATH="$PWD/bin/win:$PATH"; bash test/tao-mau.sh "$(cygpath -u "$RUNNER_TEMP")/nhac"
+          GOM_EXE="$(cygpath -w "$PWD/dist/win-unpacked/TrongVeo.exe")" GOM_MUSIC="$(cygpath -w "$RUNNER_TEMP/nhac")" node test/ui.test.js
       - name: Cài thật và bấm thử
+        if: runner.environment == 'github-hosted'
         run: |
           export MSYS2_ARG_CONV_EXCL='*'; ./dist/*-setup.exe /S; E="$LOCALAPPDATA/Programs/TrongVeo/TrongVeo.exe"; for i in $(seq 60); do [ -f "$LOCALAPPDATA/Programs/TrongVeo/Go cai dat.exe" ] && break; sleep 2; done; ls -la "$E"
           export MSYS2_ARG_CONV_EXCL=; export PATH="$PWD/bin/win:$PATH"; bash test/tao-mau.sh "$RUNNER_TEMP/nhac"
           GOM_EXE="$(cygpath -w "$E")" GOM_MUSIC="$(cygpath -w "$RUNNER_TEMP/nhac")" node test/ui.test.js
       - name: Thử với máy chủ thật
-        if: success() || failure()
+        if: (success() || failure()) && runner.environment == 'github-hosted'
         continue-on-error: true
         run: GOM_EXE="$(cygpath -w "$LOCALAPPDATA/Programs/TrongVeo/TrongVeo.exe")" node test/mang.test.js
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
+        if: always() && (failure() || runner.environment == 'github-hosted')
         with: { name: anh-thu, path: anh/ }
