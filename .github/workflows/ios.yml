@@ -6,6 +6,7 @@ permissions: { contents: read }
 concurrency: { group: "ios-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   chuan-bi:
+    if: vars.IPHONE == 'bat'   # tạm dừng từ 27/12/2026 cho tới khi bản Windows, Android ổn định; mở lại: đặt biến IPHONE = bat
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -15,6 +16,7 @@ jobs:
         with: { name: chuan-bi-ios, path: mau.tgz, retention-days: 3 }
   ipa:
     needs: chuan-bi
+    if: vars.IPHONE == 'bat'
     runs-on: ${{ matrix.may }}
     strategy: { fail-fast: false, matrix: { may: [macos-26-intel] } }   # máy chip Apple của GitHub thường hết chỗ (cuối 2026), máy Intel thì có; vẫn dựng được .ipa arm64
     timeout-minutes: 90
