@@ -38,7 +38,7 @@ Chọn băng cát-xét để nhớ thời 8x, 9x, Đêm trăng để nghe trư�
 ### Gom nhạc từ liên kết
 - Nhận liên kết Google Drive, MediaFire, Dropbox, MEGA, transfer.it, Telegram và liên kết trực tiếp.
 - Tự giải nén, nhớ mật khẩu, tạm dừng rồi tải tiếp. Nhạc tải xong vào thẳng thư viện.
-- Bấm **Nghe** để phát ngay từ liên kết, kể cả từng bài trong tệp `.zip` không đặt mật khẩu.
+- Bấm **Nghe** để phát ngay từ liên kết, kể cả từng bài trong tệp `.zip` không đặt mật khẩu. Vài định dạng ít gặp như WavPack, APE cần tải về trước.
 
 ### Theo từng máy
 
@@ -101,12 +101,13 @@ Gặp lỗi, bạn [mở một issue](https://github.com/vivuzo/play/issues) kè
 | `build/` | Kịch bản bộ cài NSIS |
 | `test/`, `tools/` | Bài thử và công cụ dựng |
 
-`bin/win/` không có trong kho: `ffmpeg.exe` cùng các dll lấy từ BtbN `win64-lgpl-shared`, `7z.exe` và `7z.dll` từ 7-Zip 25.01.
+`bin/win/` không có trong kho: `ffmpeg.exe` cùng các dll lấy từ BtbN `win64-lgpl-shared`, `7z.exe` và `7z.dll` từ 7-Zip 25.01. `tools/lay-cong-cu.sh` tải sẵn các tệp này.
 
 ```bash
 npm install
 npm test                                # thử lõi
 bash tools/kiem-thu.sh                  # thử lõi, gói Android, giao diện điện thoại
+bash test/tao-mau.sh /tmp/tv-nhac       # tạo nhạc mẫu cho lệnh kế tiếp
 xvfb-run -a node test/ui.test.js        # bấm thử giao diện máy tính trên Linux
 npx electron-builder --win dir          # dựng bản Windows
 python3 build/dong-goi.py <makensis>    # đóng bộ cài, truyền đường dẫn makensis
