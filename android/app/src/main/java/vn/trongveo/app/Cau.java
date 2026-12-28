@@ -29,7 +29,7 @@ final class Cau {
     private static final Map<Integer, CompletableFuture<String>> HOI = new ConcurrentHashMap<>(); private static final java.util.concurrent.atomic.AtomicInteger SO = new java.util.concurrent.atomic.AtomicInteger();
     /** Hỏi JS rồi chờ; không được gọi từ luồng giao diện. */
     static String hoi(String loai, JSONObject d, int giay) throws IOException {
-        if (MainActivity.toi == null) throw new IOException("Mở Trong Veo trên điện thoại để nghe bài này."); int n = SO.incrementAndGet(); CompletableFuture<String> f = new CompletableFuture<>(); HOI.put(n, f); chay("__tv.ask(" + n + "," + JSONObject.quote(loai) + "," + d + ")");
+        if (MainActivity.toi == null) throw new IOException("Mở Vivuzo Play trên điện thoại để nghe bài này."); int n = SO.incrementAndGet(); CompletableFuture<String> f = new CompletableFuture<>(); HOI.put(n, f); chay("__tv.ask(" + n + "," + JSONObject.quote(loai) + "," + d + ")");
         try { return f.get(giay, TimeUnit.SECONDS); } catch (TimeoutException e) { throw new IOException("Ứng dụng không trả lời kịp."); } catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new InterruptedIOException(); } catch (ExecutionException e) { throw new IOException(e.getCause().getMessage()); } finally { HOI.remove(n); }
     }
     static final class Js {
@@ -60,7 +60,7 @@ final class Cau {
             case "xe": NhacService.xeMoi(); return null;
             case "sangMan": { boolean on = p.optBoolean("on"); UI.post(() -> { if (a != null) { if (on) a.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else a.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); } }); return null; }
             case "doTieng": return NhacService.doTieng();
-            case "chanDoan": { String s = NhacService.chanDoan(); UI.post(() -> ((ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Trong Veo", s))); return s; }
+            case "chanDoan": { String s = NhacService.chanDoan(); UI.post(() -> ((ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Vivuzo Play", s))); return s; }
             case "xinQuyen": UI.post(() -> { if (a != null) a.xinQuyen(); }); return null;
             case "tai.ds": return Tai.ds(); case "tai.them": return Tai.them(p); case "tai.lenh": return Tai.lenh(p); case "tai.cai": Tai.cai(p); return null;
             case "phat": case "sapPhat": case "dung": case "tiep": case "tua": case "am": case "eq": case "trangThai": return NhacService.lenh(l, p);

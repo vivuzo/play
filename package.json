@@ -34,11 +34,11 @@
     "util": "^0.12.5",
     "vm-browserify": "^1.1.2"
   },
-  "productName": "Trong Veo",
+  "productName": "Vivuzo Play",
   "private": true,
   "build": {
     "appId": "vn.trongveo.app",
-    "productName": "Trong Veo",
+    "productName": "Vivuzo Play",
     "directories": {
       "output": "dist"
     },
@@ -73,7 +73,7 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "artifactName": "TrongVeo-${version}-setup.${ext}",
-      "shortcutName": "Trong Veo",
+      "shortcutName": "Vivuzo Play",
       "installerLanguages": [
         "vi_VN"
       ],

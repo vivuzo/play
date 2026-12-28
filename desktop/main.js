@@ -93,7 +93,7 @@ async function handler(req) {
 }
 
 /* ---------- Extension: mã chạy trong khung cách ly, chỉ được gọi các máy chủ đã khai ---------- */
-function manifest(src) { const m = src.match(/\/\*\s*@trongveo([\s\S]*?)\*\//); if (!m) throw Error('Tệp này không phải extension Trong Veo.'); let j; try { j = JSON.parse(m[1]); } catch { throw Error('Phần khai báo của extension bị lỗi.'); }
+function manifest(src) { const m = src.match(/\/\*\s*@trongveo([\s\S]*?)\*\//); if (!m) throw Error('Tệp này không phải extension Vivuzo Play.'); let j; try { j = JSON.parse(m[1]); } catch { throw Error('Phần khai báo của extension bị lỗi.'); }
   if (!/^[a-z0-9-]{2,40}$/.test(j.id || '') || !j.name || !Array.isArray(j.hosts) || !j.hosts.length || !j.hosts.every(h => /^(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h))) throw Error('Extension phải khai đủ id, name và hosts.'); return { id: j.id, name: String(j.name).slice(0, 60), version: String(j.version || '1'), about: String(j.about || '').slice(0, 300), hosts: j.hosts }; }
 function exts() { const o = new Map(); for (const [d, builtin] of [[path.join(UI, 'ext'), true], [EXT, false]]) for (const f of fs.readdirSync(d)) if (f.endsWith('.js')) try { const src = fs.readFileSync(path.join(d, f), 'utf8'), m = manifest(src); if (!o.has(m.id)) o.set(m.id, { ...m, builtin, file: path.join(d, f), off: S.extOff.includes(m.id) }); } catch (e) { console.error(f, e.message); } return o; }
 const okHost = (hs, h) => hs.some(x => x.startsWith('*.') ? h === x.slice(2) || h.endsWith(x.slice(1)) : h === x);
@@ -152,7 +152,7 @@ ipcMain.handle('gom', async (e, m, a) => { if (!e.senderFrame || e.senderFrame !
 
 app.whenReady().then(() => {
   loadX(); protocol.handle('trongveo', handler); fs.mkdirSync(S.dir, { recursive: true });
-  win = new BrowserWindow({ width: 1240, height: 800, minWidth: 880, minHeight: 600, show: false, backgroundColor: '#17100e', title: 'Trong Veo', icon: path.join(UI, 'icon.png'), autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, backgroundThrottling: false } });
+  win = new BrowserWindow({ width: 1240, height: 800, minWidth: 880, minHeight: 600, show: false, backgroundColor: '#17100e', title: 'Vivuzo Play', icon: path.join(UI, 'icon.png'), autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, backgroundThrottling: false } });
   win.once('ready-to-show', () => win.show()); win.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); win.webContents.on('will-navigate', (e, u) => { if (!u.startsWith('trongveo://app/')) e.preventDefault(); });
   win.webContents.on('will-attach-webview', e => e.preventDefault());
   session.defaultSession.setPermissionRequestHandler((_, p, cb) => cb(p === 'fullscreen')); session.defaultSession.on('will-download', e => e.preventDefault());

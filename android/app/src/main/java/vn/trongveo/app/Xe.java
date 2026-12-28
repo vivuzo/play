@@ -24,7 +24,7 @@ final class Xe {
     /** Giao diện trên điện thoại đang mở và nhận lệnh được. */
     static boolean ui() { MainActivity a = MainActivity.toi; return a != null && a.sanSang; }
 
-    static MediaItem goc() { return muc(GOC, "Trong Veo", "", "", true, false, false, MediaMetadata.MEDIA_TYPE_FOLDER_MIXED); }
+    static MediaItem goc() { return muc(GOC, "Vivuzo Play", "", "", true, false, false, MediaMetadata.MEDIA_TYPE_FOLDER_MIXED); }
     private static MediaItem muc(String id, String ten, String phu, String bia, boolean mo, boolean phat, boolean luoi, int loai) {
         MediaMetadata.Builder m = new MediaMetadata.Builder().setTitle(ten).setIsBrowsable(mo).setIsPlayable(phat).setMediaType(loai); if (!phu.isEmpty()) { m.setSubtitle(phu); m.setArtist(phu); }
         String t = switch (id) { case "nhac" -> "xe_nhac"; case "album" -> "xe_album"; case "danhsach" -> "xe_ds"; case "radio" -> "xe_radio"; default -> id.endsWith(TRON) ? "xe_tron" : null; };
@@ -42,7 +42,7 @@ final class Xe {
     }
     static List<MediaItem> con(String id, int trang, int co) {
         List<MediaItem> r = new ArrayList<>(); JSONArray n = o("nut", id), c = n == null ? null : n.optJSONArray(2);
-        if (id.equals(GOC) && (c == null || c.length() == 0)) { r.add(muc("trong", "Chưa có nhạc", "Mở Trong Veo trên điện thoại một lần để nạp thư viện", "", true, false, false, MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)); return r; } if (c == null) return r;
+        if (id.equals(GOC) && (c == null || c.length() == 0)) { r.add(muc("trong", "Chưa có nhạc", "Mở Vivuzo Play trên điện thoại một lần để nạp thư viện", "", true, false, false, MediaMetadata.MEDIA_TYPE_FOLDER_MIXED)); return r; } if (c == null) return r;
         boolean bai = c.length() > 1 && o("nut", c.optString(0)) == null && !id.equals("radio"); int d = bai ? 1 : 0, a = Math.max(0, trang) * co, het = (int) Math.min((long) a + co, c.length() + d);
         for (int i = a; i < het; i++) { String k = i < d ? "*" : c.optString(i - d); MediaItem m = mot(o("nut", k) != null ? k : id + "|" + k); if (m != null) r.add(m); } return r;
     }
