@@ -8,7 +8,7 @@ function ghep(ds, xa) { const c = []; ds.forEach((t, i) => xa.forEach((x, j) => 
 
 /** o: fetch, anh(url) → base64 hoặc null, ban: số phiên bản */
 function taoThongTin({ fetch, anh, ban = '' }) {
-  const UA = `TrongVeo/${ban} ( https://github.com/future-edu-vn/trongveo )`; let hang = Promise.resolve(), luc = 0; const dem = new Map(), ngu = ms => new Promise(r => setTimeout(r, ms));
+  const UA = `TrongVeo/${ban} ( https://github.com/vivuzo/play )`; let hang = Promise.resolve(), luc = 0; const dem = new Map(), ngu = ms => new Promise(r => setTimeout(r, ms));
   const mb = p => { if (dem.has(p)) return dem.get(p); const v = hang.then(async () => { for (let i = 0; ; i++) { const c = luc + 1100 - Date.now(); if (c > 0) await ngu(c); luc = Date.now(); const r = await fetch('https://musicbrainz.org/ws/2/' + p + (p.includes('?') ? '&' : '?') + 'fmt=json', { headers: { 'user-agent': UA, accept: 'application/json' } }); if (r.status === 503 && i < 3) { await ngu(2000 * (i + 1)); continue; } if (!r.ok) throw Error(r.status === 503 ? 'MusicBrainz đang bận. Hãy thử lại sau ít phút.' : `MusicBrainz báo lỗi (${r.status}).`); return r.json(); } }); hang = v.catch(() => {}); dem.set(p, v); v.catch(() => dem.delete(p)); if (dem.size > 300) dem.delete(dem.keys().next().value); return v; }; // MusicBrainz cho tối đa 1 lượt mỗi giây
   const nam = s => +String(s || '').slice(0, 4) || 0;
   const api = {

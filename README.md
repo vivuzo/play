@@ -1,7 +1,7 @@
 # Trong Veo
 Tải, gom và nghe nhạc lossless từ nhiều nguồn. **Bản thử nghiệm** cho Windows 10/11 64 bit và Android 8 trở lên.
 
-- Tải bộ cài: https://github.com/future-edu-vn/trongveo/releases
+- Tải bộ cài: https://github.com/vivuzo/play/releases
 - Trong Veo là ứng dụng độc lập, không liên kết với Telegram.
 - Người dùng chịu trách nhiệm về bản quyền của nhạc mình tải.
 
