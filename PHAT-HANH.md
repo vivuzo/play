@@ -27,4 +27,4 @@ Không gửi khóa hay mật khẩu vào chat, issue hoặc kho mã.
 - Máy ảo Android đôi khi sập: bấm Re-run failed jobs.
 - `versionCode` tính từ số phiên bản (0.2.1 thành 2001), nên phiên bản sau luôn phải lớn hơn.
 - Không đánh dấu Pre-release: website và phần báo bản mới bỏ qua loại này. "Bản thử nghiệm" ghi ở tiêu đề và dòng đầu mô tả.
-- Website tự hiện nút tải, thường trong 10 đến 15 phút.
+- Website hiện nút tải ngay khi có Release, vì trang hỏi thẳng GitHub. Phần giới thiệu đổi khi workflow **Đồng bộ ứng dụng** của kho website chạy: lịch thực tế có thể trễ vài giờ, muốn nhanh thì bấm Run workflow.
