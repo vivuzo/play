@@ -1,6 +1,6 @@
 # Phát hành Trong Veo
 
-Chỉ anh Sơn bấm phát hành. Agent không bấm, không tạo Release, không chạm vào khóa ký.
+Chỉ chủ dự án bấm phát hành. Agent không bấm, không tạo Release, không chạm vào khóa ký.
 
 ## Làm một lần: khóa ký Android
 1. Tải kho về máy Windows (Code > Download ZIP), giải nén, chạy `TAO-KHOA-KY.bat`. Máy cần Java 17 trở lên. Khóa nằm ở `C:\Users\<tên>\TrongVeo-Khoa-Ky`, ngoài thư mục mã nguồn.
@@ -15,7 +15,7 @@ Không gửi khóa hay mật khẩu vào chat, issue hoặc kho mã.
 1. Agent tăng `version` trong `package.json` và `package-lock.json`.
 2. Agent viết lại `thay-doi.txt`: dòng đầu `# <phiên bản>`, dòng hai bắt đầu `- Bản thử nghiệm`, sau đó mỗi thay đổi một dòng `- ...`. Website lấy các dòng này làm "Có gì mới".
 3. Gộp vào `main`, chờ workflow Windows và Android đạt.
-4. Anh Sơn mở Actions > **Phát hành** > Run workflow, nhánh `main`. Mất khoảng một giờ.
+4. Chủ dự án mở Actions > **Phát hành** > Run workflow, nhánh `main`. Mất khoảng một giờ.
 
 | Việc trong workflow | Làm gì | Thấy khóa thật |
 |---|---|---|

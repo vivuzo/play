@@ -3,7 +3,7 @@
 set -euo pipefail; cd "$(dirname "$0")/.."; . tools/phien-ban.sh
 dung() { echo "::error::$1"; exit 1; }
 [ "${GITHUB_EVENT_NAME:-}" = workflow_dispatch ] && [ "${GITHUB_REF:-}" = refs/heads/main ] || dung "Chỉ phát hành khi bấm Run workflow trên nhánh main."
-[ -f chung-thu.txt ] || dung "Chưa có chung-thu.txt. Chạy TAO-KHOA-KY.bat trên máy anh Sơn, rồi thêm tệp này vào gốc kho, nội dung là vân tay khóa."
+[ -f chung-thu.txt ] || dung "Chưa có chung-thu.txt. Chạy TAO-KHOA-KY.bat trên máy chủ dự án, rồi thêm tệp này vào gốc kho, nội dung là vân tay khóa."
 bash tools/van-tay.sh >/dev/null
 [ "$(sed -n 1p thay-doi.txt)" = "# $BAN" ] || dung "Dòng đầu thay-doi.txt phải là \"# $BAN\". Hãy ghi thay đổi của bản này."
 sed -n 2p thay-doi.txt | grep -q '^- Bản thử nghiệm' || dung "Dòng thứ hai của thay-doi.txt phải bắt đầu bằng \"- Bản thử nghiệm\"."

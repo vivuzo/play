@@ -1,4 +1,4 @@
-﻿# Tạo khóa ký Android của Trong Veo MỘT LẦN trên máy anh Sơn. Mất khóa là không cập nhật được cho người đang dùng.
+﻿# Tạo khóa ký Android của Trong Veo MỘT LẦN trên máy chủ dự án. Mất khóa là không cập nhật được cho người đang dùng.
 # Khóa nằm ngoài thư mục mã nguồn để không bị đưa nhầm lên GitHub.
 $ErrorActionPreference = "Continue"
 $K = Join-Path $env:USERPROFILE "TrongVeo-Khoa-Ky"; $jks = Join-Path $K "trongveo.jks"; $jksTam = Join-Path $K "dang-tao.jks"; $tepMk = Join-Path $K "TV_KEYSTORE_PASS.txt"; $tepB64 = Join-Path $K "TV_KEYSTORE_B64.txt"; $tepVt = Join-Path $K "chung-thu.txt"
