@@ -27,7 +27,9 @@ $env:TV_KS_PASS = $pw   # keytool đọc mật khẩu từ biến môi trường
 if (-not (Test-Path $jks)) {
   & $kt -genkeypair -keystore "$jksTam" -storetype PKCS12 -alias trongveo -keyalg RSA -keysize 4096 -validity 10950 '-storepass:env' TV_KS_PASS -dname "CN=Trong Veo"
   if (-not (Test-Path $jksTam)) { Dung "Chưa tạo được khóa. Chụp màn hình này gửi lại để kiểm tra." }
-  [IO.File]::WriteAllText($tepMk, $pw); Move-Item $jksTam $jks
+  [IO.File]::WriteAllText($tepMk, $pw)
+  if (-not (Test-Path $tepMk) -or [IO.File]::ReadAllText($tepMk) -ne $pw) { Dung "Chưa ghi được tệp mật khẩu nên chưa dùng khóa này. Kiểm lại ổ đĩa rồi chạy lại." }
+  Move-Item $jksTam $jks
 }
 $cc = Join-Path $K "tam.cer"
 & $kt -exportcert -keystore "$jks" -alias trongveo '-storepass:env' TV_KS_PASS -file "$cc" 2>$null
