@@ -43,6 +43,8 @@ Section
   SetOutPath "$INSTDIR"
   File /r "../dist/win-unpacked/*"
   WriteUninstaller "$INSTDIR\Go cai dat.exe"
+  Delete "$SMPROGRAMS\Trong Veo.lnk"
+  Delete "$DESKTOP\Trong Veo.lnk"
   CreateShortCut "$SMPROGRAMS\Vivuzo Play.lnk" "$INSTDIR\TrongVeo.exe"
   CreateShortCut "$DESKTOP\Vivuzo Play.lnk" "$INSTDIR\TrongVeo.exe"
   WriteRegStr HKCU "Software\TrongVeo" "Dir" "$INSTDIR"
@@ -61,6 +63,8 @@ UNFILES
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\Vivuzo Play.lnk"
   Delete "$DESKTOP\Vivuzo Play.lnk"
+  Delete "$SMPROGRAMS\Trong Veo.lnk"
+  Delete "$DESKTOP\Trong Veo.lnk"
   DeleteRegKey HKCU "Software\TrongVeo"
   DeleteRegKey HKCU "${UN}"
 SectionEnd
