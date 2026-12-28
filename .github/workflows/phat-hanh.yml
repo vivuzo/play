@@ -1,0 +1,51 @@
+name: Phát hành
+# Chỉ chạy khi anh Sơn bấm Run workflow trên main. Không có lịch, không chạy theo lần đẩy mã. Hướng dẫn: PHAT-HANH.md
+on:
+  workflow_dispatch:
+permissions: { contents: read, actions: read }
+concurrency: { group: phat-hanh, cancel-in-progress: false }
+jobs:
+  kiem:   # thiếu điều kiện nào thì dừng ngay, trước khi dựng
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: bash tools/kiem-phat-hanh.sh
+        env: { GH_TOKEN: "${{ github.token }}" }
+  windows:
+    needs: kiem
+    uses: ./.github/workflows/windows.yml
+  android:
+    needs: kiem
+    uses: ./.github/workflows/android.yml
+  ky:   # việc duy nhất thấy khóa thật: không npm, không gradle, không action ngoài actions/checkout
+    needs: [windows, android]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: phat-hanh
+    outputs: { sha: "${{ steps.ky.outputs.sha }}" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" -n TrongVeo-Android-chua-ky -D ra
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - id: ky
+        run: bash tools/ky.sh
+        env:
+          KS_B64: ${{ secrets.TV_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.TV_KEYSTORE_PASS }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: TrongVeo-Android-da-ky, path: "ra/TrongVeo-*.apk", if-no-files-found: error, overwrite: true }
+  dang:   # đăng Release, không thấy khóa
+    needs: ky
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write, actions: read }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Đăng Release
+        env: { GH_TOKEN: "${{ github.token }}", APK_SHA: "${{ needs.ky.outputs.sha }}" }
+        run: |
+          for t in TrongVeo-Windows TrongVeo-Android-da-ky; do gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" -n "$t" -D ra; done
+          bash tools/dang.sh

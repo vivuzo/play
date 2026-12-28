@@ -152,12 +152,10 @@ ipcMain.handle('gom', async (e, m, a) => { if (!e.senderFrame || e.senderFrame !
 
 app.whenReady().then(() => {
   loadX(); protocol.handle('trongveo', handler); fs.mkdirSync(S.dir, { recursive: true });
-  win = new BrowserWindow({ width: 1240, height: 800, minWidth: 880, minHeight: 600, show: false, backgroundColor: '#17100e', title: 'Trong Veo', icon: path.join(UI, 'icon.png'), autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, webviewTag: true, backgroundThrottling: false } });
+  win = new BrowserWindow({ width: 1240, height: 800, minWidth: 880, minHeight: 600, show: false, backgroundColor: '#17100e', title: 'Trong Veo', icon: path.join(UI, 'icon.png'), autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, backgroundThrottling: false } });
   win.once('ready-to-show', () => win.show()); win.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); win.webContents.on('will-navigate', (e, u) => { if (!u.startsWith('trongveo://app/')) e.preventDefault(); });
-  const yt = u => /^https:\/\/([\w-]+\.)*(youtube\.com|youtu\.be|google\.com|google\.com\.vn|youtube-nocookie\.com)\//.test(u);
-  win.webContents.on('will-attach-webview', (e, p, q) => { delete p.preload; p.nodeIntegration = false; p.contextIsolation = true; p.sandbox = true; if (!yt(q.src) || q.partition !== 'persist:youtube') e.preventDefault(); });
-  win.webContents.on('did-attach-webview', (_, w) => { w.setWindowOpenHandler(({ url }) => { if (yt(url)) w.loadURL(url); return { action: 'deny' }; }); w.on('will-navigate', (e, u) => { if (!yt(u)) e.preventDefault(); }); });
-  for (const s of [session.defaultSession, session.fromPartition('persist:youtube')]) { s.setPermissionRequestHandler((_, p, cb) => cb(p === 'fullscreen')); s.on('will-download', e => e.preventDefault()); }
+  win.webContents.on('will-attach-webview', e => e.preventDefault());
+  session.defaultSession.setPermissionRequestHandler((_, p, cb) => cb(p === 'fullscreen')); session.defaultSession.on('will-download', e => e.preventDefault());
   win.loadURL('trongveo://app/index.html'); win.webContents.once('did-finish-load', () => { tk.khoiDong(); scan(); }); win.on('focus', () => tk.thucDay());
 });
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });

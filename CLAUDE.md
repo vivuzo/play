@@ -13,8 +13,9 @@ Gom và nghe nhạc lossless cho Windows (Electron) và Android (Java, Media3). 
 `bash tools/kiem-thu.sh` (khoảng 1 phút). Sau khi gộp vào `main`, GitHub tự dựng và bấm thử Windows, Android: theo dõi tới khi đạt; hỏng thì sửa tiếp hoặc hoàn tác.
 
 ## Riêng của dự án
-- YouTube chỉ phát, không tải. Không thêm cách tải từ dịch vụ trả phí hoặc nguồn phát tán trái phép.
+- Bản phát hành không có YouTube (anh Sơn quyết 27/12/2026): không thêm lại nút, trang hay địa chỉ mạng của YouTube. Mục YouTube còn trong dữ liệu người dùng thì giữ nguyên, chỉ báo là không phát (`ui/nguon-cu.js`, `laYt` trong `desktop/core/chung.js`). Không thêm cách tải từ dịch vụ trả phí hoặc nguồn phát tán trái phép.
 - Trên Android ưu tiên bộ giải mã `c2.android.*`, không bật xuất âm thanh số thực: đã gây rè trên máy Samsung.
+- Phát hành: đọc `PHAT-HANH.md`. Chỉ anh Sơn bấm workflow **Phát hành**. Agent chuẩn bị số phiên bản trong `package.json` và `thay-doi.txt`.
 - Nhánh `tai-khoan-chung` chờ anh Sơn duyệt, không tự gộp.
 
 ## Khi anh Sơn báo lỗi trong đoạn chat

@@ -20,6 +20,10 @@ const dl = (o = {}) => new Downloader({ dir: path.join(T, 'dl' + Math.random()),
 
 test('nhận dạng link', () => { as.equal(L.kind('https://drive.google.com/file/d/abc/view'), 'drive'); as.equal(L.kind('https://evil-drive.google.com.vn/x'), 'direct'); as.equal(L.kind('https://transfer.it/t/abcdefghijkl'), 'transferit'); as.equal(L.kind('javascript:alert(1)'), null);
   as.deepEqual(L.extract('Album: https://a.com/x.zip, và (https://b.com/y)'), ['https://a.com/x.zip', 'https://b.com/y']); });
+test('YouTube: nhận ra để báo, không gọi mạng; giao diện và lõi cùng công thức', async () => { const { laYt } = require('../desktop/core/chung'), U = await import('data:text/javascript;base64,' + fs.readFileSync(path.join(__dirname, '../ui/nguon-cu.js')).toString('base64'));
+  const co = ['https://www.youtube.com/watch?v=a', 'https://youtu.be/a', 'http://music.youtube.com/watch?v=a', 'https://m.youtube.com', 'https://www.youtube-nocookie.com/embed/a', 'yt:abc', 'youtube:abc'], khong = ['https://notyoutube.com/a', 'https://youtube.com.vn/a', 'https://a.vn/?u=https://youtu.be/a', 'radio:yt', '0123456789abcdef0123', '', null, 5];
+  for (const v of co) { as.ok(laYt(v), v); as.ok(U.laYt(v), v); as.ok(U.laYt({ id: 'a', nguon: ['nghe.phat', { url: v }] }), v); } for (const v of khong) { as.ok(!laYt(v), v); as.ok(!U.laYt(v), v); } as.ok(U.laYt({ id: 'a', nguon: ['yt.phat', 'abc'] })); as.ok(!U.laYt({ id: 'radio:1', nguon: ['radioPlay', { url: 'https://a.vn/s', uuid: '1' }] }));
+  for (const v of co.slice(0, 5)) await as.rejects(L.resolve(v, { fetch: () => as.fail('đã gọi mạng') }), e => e.code === 'YOUTUBE' && /không phát và không tải/.test(e.message)); });
 test('đọc trang MediaFire, thư mục Drive', async () => {
   as.equal(L.parseMediafire('<a id="downloadButton" href="https://download1.mediafire.com/a/b/c.zip?x=1&amp;y=2">'), 'https://download1.mediafire.com/a/b/c.zip?x=1&y=2');
   as.equal(L.parseMediafire(`<a id="downloadButton" href="javascript:void(0)" data-scrambled-url="${Buffer.from('https://download2.mediafire.com/z.rar').toString('base64')}">`), 'https://download2.mediafire.com/z.rar');

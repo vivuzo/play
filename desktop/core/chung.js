@@ -2,6 +2,8 @@
 const AUDIO = /\.(flac|wav|m4a|m4b|alac|aac|wv|mp3|opus|ogg|oga|ape|aif|aiff|dsf|dff|wma|tta|tak|mka)$/i;
 const fold = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 const norm = s => fold(s).replace(/\((feat|ft)[^)]*\)|\[[^\]]*\]|\b(feat|ft)\.? .*/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// Mục YouTube do bản cũ hoặc nguồn khác lưu lại: bản này không phát, nhưng phải giữ nguyên trong dữ liệu. ui/nguon-cu.js dùng cùng công thức, sửa cùng nhau
+const LINK_YT = /^https?:\/\/([\w-]+\.)*(youtube\.com|youtu\.be|youtube-nocookie\.com)(?=[\/:?#]|$)/i, laYt = v => typeof v === 'string' && (/^(yt|ytm|youtube):/i.test(v) || LINK_YT.test(v));
 const EXT = /\.(zip|rar|7z|tar|tgz|tar\.gz|tar\.xz|iso|zip\.001|7z\.001|rar\.001)$/i;
 const isArchive = n => EXT.test(n);
 // RAR/7z nhiều phần: trả về {first, base}; phần không phải đầu thì first=false
@@ -25,4 +27,4 @@ function smart(p, tracks) {
   else if (p.sort) l.sort((a, b) => (typeof a[p.sort] === 'string' ? a[p.sort].localeCompare(b[p.sort], 'vi') : a[p.sort] - b[p.sort]) * (p.desc ? -1 : 1));
   return p.limit ? l.slice(0, +p.limit) : l;
 }
-module.exports = { AUDIO, fold, norm, isArchive, isPart, volume, smart };
+module.exports = { AUDIO, fold, norm, isArchive, isPart, volume, smart, laYt };

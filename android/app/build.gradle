@@ -4,10 +4,10 @@ android {
     namespace 'vn.trongveo.app'
     compileSdk 35
     defaultConfig { applicationId 'vn.trongveo.app'; minSdk 26; targetSdk 35; versionName ban; versionCode((System.getenv('BUILD') ?: '1') as int) }
-    buildTypes { release { minifyEnabled false } }
+    buildTypes { release { minifyEnabled false; debuggable false } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     packaging { jniLibs { useLegacyPackaging true } }   // lib7z.so là chương trình, phải được bung ra để chạy
-    lint { abortOnError false }
+    lint { abortOnError false; checkReleaseBuilds false }
 }
 dependencies {
     def m = '1.6.1'

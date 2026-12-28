@@ -1,9 +1,10 @@
 name: Windows
 on:
-  push: { branches: [main], paths-ignore: ["android/**", "**.md"] }
+  push: { branches: [main], paths-ignore: ["android/**", "**.md", "chung-thu.txt", "gioi-thieu.json", "gioi-thieu/**"] }
   workflow_dispatch:
+  workflow_call:   # workflow Phát hành gọi lại đúng các bước này
 permissions: { contents: read }
-concurrency: { group: "win-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: "win-${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   windows:
     runs-on: windows-latest
@@ -15,13 +16,21 @@ jobs:
       - run: npm ci --no-audit --no-fund && node node_modules/electron/install.js
       - name: Thử lõi
         run: export PATH="$PWD/bin/win:$PATH"; npm test
+      - name: Thử công cụ tạo khóa ký (khóa tạm, xóa ngay)
+        shell: powershell
+        run: |
+          $env:USERPROFILE = Join-Path $env:RUNNER_TEMP "nha thu"; $env:TV_KHONG_MO = "1"; $d = Join-Path $env:USERPROFILE "TrongVeo-Khoa-Ky"
+          New-Item -ItemType Directory -Force -Path $env:USERPROFILE | Out-Null
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools\tao-khoa.ps1; if ($LASTEXITCODE) { exit 1 }; $a = Get-Content "$d\chung-thu.txt"
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools\tao-khoa.ps1; if ($LASTEXITCODE) { exit 1 }; $b = Get-Content "$d\chung-thu.txt"
+          Remove-Item -Recurse -Force $d; if ($a -notmatch '^[0-9a-f]{64}$' -or $a -ne $b) { throw "Vân tay sai: $a / $b" }
       - name: Đóng bộ cài
         run: |
           npx electron-builder --win dir --x64 --publish never
           M="/c/Program Files (x86)/NSIS/makensis.exe"; [ -f "$M" ] || choco install nsis -y --no-progress
           python build/dong-goi.py "C:/Program Files (x86)/NSIS/makensis.exe"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with: { name: TrongVeo-Windows, path: dist/*-setup.exe }
+        with: { name: TrongVeo-Windows, path: dist/*-setup.exe, overwrite: true }
       - name: Cài thật và bấm thử
         run: |
           export MSYS2_ARG_CONV_EXCL='*'; ./dist/*-setup.exe /S; E="$LOCALAPPDATA/Programs/TrongVeo/TrongVeo.exe"; for i in $(seq 60); do [ -f "$LOCALAPPDATA/Programs/TrongVeo/Go cai dat.exe" ] && break; sleep 2; done; ls -la "$E"

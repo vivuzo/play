@@ -1,0 +1,5 @@
+# 0.2.1
+- Bản thử nghiệm đầu tiên phát hành công khai cho Windows và Android, có thể còn lỗi.
+- Nghe nhạc lossless trên máy, NAS và thư mục Google Drive công khai trong một thư viện.
+- Tải nhạc từ liên kết, tự giải nén, tạm dừng rồi tải tiếp.
+- Lời bài hát chạy theo nhạc, cân âm 10 dải, hẹn giờ tắt, radio các nước, 9 kiểu màn hình Đang phát.

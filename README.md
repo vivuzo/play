@@ -1,10 +1,14 @@
 # Trong Veo
-Tải, gom và nghe nhạc lossless từ nhiều nguồn. Bản 0.1.1 cho Windows 10/11 64 bit.
+Tải, gom và nghe nhạc lossless từ nhiều nguồn. **Bản thử nghiệm** cho Windows 10/11 64 bit và Android 8 trở lên.
+
+- Tải bộ cài: https://github.com/future-edu-vn/trongveo/releases
+- Trong Veo là ứng dụng độc lập, không liên kết với Telegram.
+- Người dùng chịu trách nhiệm về bản quyền của nhạc mình tải.
 
 ## Cấu trúc
 - `desktop/core/`: lõi tải, giải nén, thư viện, FFmpeg, Telegram, WebDAV (Node thuần, chạy test không cần giao diện)
 - `desktop/main.js`: tiến trình chính Electron, phát nhạc qua `trongveo://media/`
-- `ui/`: giao diện web, sẽ dùng chung cho bản Android qua `window.trongveo` (`call`, `on`)
+- `ui/`: giao diện web, dùng chung cho bản Android qua `window.trongveo` (`call`, `on`)
 - `bin/win/` (không có trong gói mã nguồn): `ffmpeg.exe` cùng các dll từ BtbN `win64-lgpl-shared`; `7z.exe`, `7z.dll` từ 7-Zip 25.01
 - `build/`: kịch bản bộ cài NSIS
 

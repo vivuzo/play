@@ -1,5 +1,5 @@
 // Nhận link → danh sách tệp tải được. Mỗi tệp: {name, url, size?, headers?, dir?, crypt?, fresh?}
-const crypto = require('crypto');
+const crypto = require('crypto'), { laYt } = require('./chung');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 const err = (m, code) => Object.assign(new Error(m), { code });
 const unhtml = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
@@ -15,7 +15,7 @@ function kind(link) {
   if (is('transfer.it')) return 'transferit';
   if (is('mega.nz') || is('mega.co.nz') || is('mega.io')) return 'mega';
   if (is('t.me') || is('telegram.me')) return 'telegram';
-  if (is('youtube.com') || is('youtu.be')) return 'youtube';
+  if (laYt(u.href)) return 'youtube';
   return 'direct';
 }
 // Tách mọi link trong một đoạn văn bản dán vào
@@ -179,7 +179,7 @@ async function resolve(link, { fetch: f = fetch, password } = {}) {
     case 'mega': return megaNzResolve(link, f);
     case 'direct': return { files: [{ url: link, name: null }] };
     case 'telegram': throw err('Link Telegram: mở mục Telegram để xem và tải album.', 'TELEGRAM');
-    case 'youtube': throw err('Ứng dụng chỉ phát YouTube trong mục YouTube, không tải về.', 'YOUTUBE');
+    case 'youtube': throw err('Bản này không phát và không tải từ YouTube.', 'YOUTUBE');
     default: throw err('Link không hợp lệ.');
   }
 }

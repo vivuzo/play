@@ -5,6 +5,10 @@ anh/
 build/cai-dat.nsi
 *.jks
 *.pfx
+*.keystore
+khoa/
+TV_KEYSTORE*
+ra/
 android/app/src/main/assets/
 android/app/src/main/jniLibs/
 android/**/build/
