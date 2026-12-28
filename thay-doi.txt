@@ -1,4 +1,5 @@
 # 0.2.1
+- Ứng dụng đổi tên thành Vivuzo Play, có biểu tượng mới. Nhạc vẫn nằm ở thư mục Trong Veo như trước.
 - Bản thử nghiệm đầu tiên phát hành công khai cho Windows và Android, có thể còn lỗi.
 - Nghe nhạc lossless trên máy, NAS và thư mục Google Drive công khai trong một thư viện.
 - Tải nhạc từ liên kết, tự giải nén, tạm dừng rồi tải tiếp.

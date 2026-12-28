@@ -23,7 +23,7 @@ class Telegram {
   constructor({ load, store, emit }) { Object.assign(this, { load, store, emit }); this.docs = new Map(); this.ent = new Map(); }
   async connect() {
     if (this.c && this.c.connected) return this.c; const s = this.load(); if (!s.apiId || !s.apiHash) throw Object.assign(Error('Chưa nhập API ID.'), { code: 'NOAPI' });
-    this.c = new TelegramClient(new StringSession(s.session || ''), +s.apiId, s.apiHash, { connectionRetries: 5, useWSS: typeof window !== 'undefined', baseLogger: new Logger('none'), deviceModel: 'Trong Veo', appVersion: '1.0' });
+    this.c = new TelegramClient(new StringSession(s.session || ''), +s.apiId, s.apiHash, { connectionRetries: 5, useWSS: typeof window !== 'undefined', baseLogger: new Logger('none'), deviceModel: 'Vivuzo Play', appVersion: '1.0' });
     this.c.setLogLevel && this.c.setLogLevel('none'); await this.c.connect(); return this.c;
   }
   async status() { const s = this.load(); if (!s.apiId) return { state: 'noapi' }; if (!s.session) return { state: 'out' }; try { const c = await this.connect(); if (!await c.isUserAuthorized()) return { state: 'out' }; const me = await c.getMe(); return { state: 'in', name: [me.firstName, me.lastName].filter(Boolean).join(' ') }; } catch (e) { return { state: 'error', error: e.message }; } }

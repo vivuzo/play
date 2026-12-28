@@ -11,7 +11,7 @@ macro = '''!macro CLOSE ID
   FileClose $0
   Goto ok_${ID}
   busy_${ID}:
-  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Trong Veo đang mở. Hãy đóng ứng dụng rồi bấm Thử lại." IDRETRY again_${ID}
+  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Vivuzo Play đang mở. Hãy đóng ứng dụng rồi bấm Thử lại." IDRETRY again_${ID}
   Abort
   ok_${ID}:
 !macroend'''

@@ -1,13 +1,13 @@
 Unicode true
 ManifestDPIAware true
 !include MUI2.nsh
-Name "Trong Veo"
+Name "Vivuzo Play"
 OutFile "../dist/TrongVeo-${VER}-setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\TrongVeo"
 InstallDirRegKey HKCU "Software\TrongVeo" "Dir"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-BrandingText "Trong Veo ${VER}"
+BrandingText "Vivuzo Play ${VER}"
 !define UN "Software\Microsoft\Windows\CurrentVersion\Uninstall\TrongVeo"
 !define MUI_ICON "icon.ico"
 !define MUI_UNICON "icon.ico"
@@ -19,8 +19,8 @@ BrandingText "Trong Veo ${VER}"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "Vietnamese"
 VIProductVersion "${VER}.0"
-VIAddVersionKey /LANG=1066 "ProductName" "Trong Veo"
-VIAddVersionKey /LANG=1066 "FileDescription" "Trong Veo"
+VIAddVersionKey /LANG=1066 "ProductName" "Vivuzo Play"
+VIAddVersionKey /LANG=1066 "FileDescription" "Vivuzo Play"
 VIAddVersionKey /LANG=1066 "FileVersion" "${VER}"
 VIAddVersionKey /LANG=1066 "LegalCopyright" "Đặng Ngọc Sơn"
 !macro CLOSE
@@ -30,7 +30,7 @@ VIAddVersionKey /LANG=1066 "LegalCopyright" "Đặng Ngọc Sơn"
   FileOpen $0 "$INSTDIR\TrongVeo.exe" a
   FileClose $0
   IfErrors 0 +2
-  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Trong Veo đang mở. Hãy đóng ứng dụng rồi bấm Thử lại." IDRETRY -5
+  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Vivuzo Play đang mở. Hãy đóng ứng dụng rồi bấm Thử lại." IDRETRY -5
   IfErrors 0 +2
   Abort
 !macroend
@@ -43,10 +43,10 @@ Section
   SetOutPath "$INSTDIR"
   File /r "../dist/win-unpacked/*"
   WriteUninstaller "$INSTDIR\Go cai dat.exe"
-  CreateShortCut "$SMPROGRAMS\Trong Veo.lnk" "$INSTDIR\TrongVeo.exe"
-  CreateShortCut "$DESKTOP\Trong Veo.lnk" "$INSTDIR\TrongVeo.exe"
+  CreateShortCut "$SMPROGRAMS\Vivuzo Play.lnk" "$INSTDIR\TrongVeo.exe"
+  CreateShortCut "$DESKTOP\Vivuzo Play.lnk" "$INSTDIR\TrongVeo.exe"
   WriteRegStr HKCU "Software\TrongVeo" "Dir" "$INSTDIR"
-  WriteRegStr HKCU "${UN}" "DisplayName" "Trong Veo"
+  WriteRegStr HKCU "${UN}" "DisplayName" "Vivuzo Play"
   WriteRegStr HKCU "${UN}" "DisplayVersion" "${VER}"
   WriteRegStr HKCU "${UN}" "Publisher" "Đặng Ngọc Sơn"
   WriteRegStr HKCU "${UN}" "DisplayIcon" "$INSTDIR\TrongVeo.exe"
@@ -59,8 +59,8 @@ Section Uninstall
 UNFILES
   Delete "$INSTDIR\Go cai dat.exe"
   RMDir "$INSTDIR"
-  Delete "$SMPROGRAMS\Trong Veo.lnk"
-  Delete "$DESKTOP\Trong Veo.lnk"
+  Delete "$SMPROGRAMS\Vivuzo Play.lnk"
+  Delete "$DESKTOP\Vivuzo Play.lnk"
   DeleteRegKey HKCU "Software\TrongVeo"
   DeleteRegKey HKCU "${UN}"
 SectionEnd
