@@ -2,7 +2,7 @@
 # Khóa nằm ngoài thư mục mã nguồn để không bị đưa nhầm lên GitHub.
 $ErrorActionPreference = "Continue"
 $K = Join-Path $env:USERPROFILE "TrongVeo-Khoa-Ky"; $jks = Join-Path $K "trongveo.jks"; $jksTam = Join-Path $K "dang-tao.jks"; $tepMk = Join-Path $K "TV_KEYSTORE_PASS.txt"; $tepB64 = Join-Path $K "TV_KEYSTORE_B64.txt"; $tepVt = Join-Path $K "chung-thu.txt"
-$kho = "https://github.com/future-edu-vn/trongveo"
+$kho = "https://github.com/vivuzo/play"
 function Dung($s) { Write-Host $s -ForegroundColor Red; exit 1 }
 
 $noi = @("$env:JAVA_HOME\bin\keytool.exe", "$env:USERPROFILE\Documents\cleanyourtv-vhga\toolchain\jdk-*\bin\keytool.exe", "$env:ProgramFiles\Java\*\bin\keytool.exe", "$env:ProgramFiles\Eclipse Adoptium\*\bin\keytool.exe", "$env:ProgramFiles\Microsoft\jdk-*\bin\keytool.exe", "$env:ProgramFiles\Android\Android Studio\jbr\bin\keytool.exe")
