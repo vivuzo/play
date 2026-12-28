@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Ký ra/tho.apk thành ra/TrongVeo-<phiên bản>.apk. Sai khóa, thiếu khóa hoặc thiếu chung-thu.txt thì dừng.
-# KS_B64, KS_PASS: khóa ký. CHI_THU=1: chỉ dùng với khóa tạm trong bài thử, không đối chiếu vân tay.
+# KS_B64, KS_PASS: khóa ký.
 set -euo pipefail; cd "$(dirname "$0")/.."; . tools/phien-ban.sh
 dung() { echo "::error::$1"; exit 1; }
 [ -n "${KS_B64:-}" ] || dung "Chưa nạp TV_KEYSTORE_B64 vào môi trường phat-hanh."
@@ -11,7 +11,7 @@ printf %s "$KS_B64" | tr -d '[:space:]' | base64 -d > "$K" 2>/dev/null || dung "
 unset KS_B64
 keytool -exportcert -keystore "$K" -storepass:env KS_PASS -alias trongveo -file "$TAM/cc" >/dev/null 2>&1 || dung "Không mở được khóa. Kiểm lại TV_KEYSTORE_B64 và TV_KEYSTORE_PASS."
 VT=$(sha256sum "$TAM/cc" | cut -d' ' -f1)
-if [ "${CHI_THU:-}" = 1 ]; then DUNG=$VT; else DUNG=$(bash tools/van-tay.sh); fi
+DUNG=$(bash tools/van-tay.sh)
 [ "$VT" = "$DUNG" ] || dung "Sai khóa ký: khóa đã nạp có vân tay $VT, chung-thu.txt ghi $DUNG. Không ký."
 BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 "$BT/zipalign" -f -P 16 4 ra/tho.apk "$TAM/can.apk"

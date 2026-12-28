@@ -1,7 +1,7 @@
 ﻿# Tạo khóa ký Android của Trong Veo MỘT LẦN trên máy anh Sơn. Mất khóa là không cập nhật được cho người đang dùng.
 # Khóa nằm ngoài thư mục mã nguồn để không bị đưa nhầm lên GitHub.
 $ErrorActionPreference = "Continue"
-$K = Join-Path $env:USERPROFILE "TrongVeo-Khoa-Ky"; $jks = Join-Path $K "trongveo.jks"; $tepMk = Join-Path $K "TV_KEYSTORE_PASS.txt"; $tepB64 = Join-Path $K "TV_KEYSTORE_B64.txt"; $tepVt = Join-Path $K "chung-thu.txt"
+$K = Join-Path $env:USERPROFILE "TrongVeo-Khoa-Ky"; $jks = Join-Path $K "trongveo.jks"; $jksTam = Join-Path $K "dang-tao.jks"; $tepMk = Join-Path $K "TV_KEYSTORE_PASS.txt"; $tepB64 = Join-Path $K "TV_KEYSTORE_B64.txt"; $tepVt = Join-Path $K "chung-thu.txt"
 $kho = "https://github.com/future-edu-vn/trongveo"
 function Dung($s) { Write-Host $s -ForegroundColor Red; exit 1 }
 
@@ -10,6 +10,8 @@ $kt = Get-ChildItem $noi -ErrorAction SilentlyContinue | Select-Object -First 1 
 if (-not $kt) { $kt = (Get-Command keytool -ErrorAction SilentlyContinue | Select-Object -First 1).Source }
 if (-not $kt) { Dung "Không thấy keytool. Hãy cài Java 17 trở lên tại https://adoptium.net rồi chạy lại tệp này." }
 
+# Lần trước đóng cửa sổ giữa chừng: đủ khóa và mật khẩu thì dùng tiếp
+if (-not (Test-Path $jks) -and (Test-Path $jksTam) -and (Test-Path $tepMk)) { Move-Item $jksTam $jks }
 if (Test-Path $jks) {
   Write-Host "Đã có khóa, không tạo lại. Dưới đây là vân tay của khóa đang có." -ForegroundColor Yellow
   if (-not (Test-Path $tepMk)) { Dung "Có khóa nhưng thiếu TV_KEYSTORE_PASS.txt. Hãy lấy lại tệp này từ bản sao lưu." }
@@ -19,12 +21,13 @@ if (Test-Path $jks) {
   New-Item -ItemType Directory -Force -Path $K | Out-Null
   $b = New-Object byte[] 24; $r = [Security.Cryptography.RandomNumberGenerator]::Create(); $r.GetBytes($b); $r.Dispose()
   $pw = -join ($b | ForEach-Object { $_.ToString("x2") })
-  [IO.File]::WriteAllText($tepMk, $pw)
+  if (Test-Path $jksTam) { Remove-Item $jksTam }
 }
 $env:TV_KS_PASS = $pw   # keytool đọc mật khẩu từ biến môi trường, không hiện trong danh sách tiến trình
 if (-not (Test-Path $jks)) {
-  & $kt -genkeypair -keystore "$jks" -storetype PKCS12 -alias trongveo -keyalg RSA -keysize 4096 -validity 10950 '-storepass:env' TV_KS_PASS -dname "CN=Trong Veo"
-  if (-not (Test-Path $jks)) { Remove-Item $tepMk; Dung "Chưa tạo được khóa. Chụp màn hình này gửi lại để kiểm tra." }
+  & $kt -genkeypair -keystore "$jksTam" -storetype PKCS12 -alias trongveo -keyalg RSA -keysize 4096 -validity 10950 '-storepass:env' TV_KS_PASS -dname "CN=Trong Veo"
+  if (-not (Test-Path $jksTam)) { Dung "Chưa tạo được khóa. Chụp màn hình này gửi lại để kiểm tra." }
+  [IO.File]::WriteAllText($tepMk, $pw); Move-Item $jksTam $jks
 }
 $cc = Join-Path $K "tam.cer"
 & $kt -exportcert -keystore "$jks" -alias trongveo '-storepass:env' TV_KS_PASS -file "$cc" 2>$null

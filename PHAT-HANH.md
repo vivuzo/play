@@ -5,7 +5,7 @@ Chỉ anh Sơn bấm phát hành. Agent không bấm, không tạo Release, khô
 ## Làm một lần: khóa ký Android
 1. Tải kho về máy Windows (Code > Download ZIP), giải nén, chạy `TAO-KHOA-KY.bat`. Máy cần Java 17 trở lên. Khóa nằm ở `C:\Users\<tên>\TrongVeo-Khoa-Ky`, ngoài thư mục mã nguồn.
 2. Chép cả thư mục khóa ra hai nơi. **Mất khóa là không cập nhật được cho người đang dùng**, họ phải gỡ ra cài lại.
-3. Settings > Environments, tạo môi trường `phat-hanh`. Ở Deployment branches and tags chọn Selected branches and tags, thêm `main`.
+3. Settings > Environments, tạo môi trường `phat-hanh`. Ở Deployment branches and tags chọn Selected branches and tags, thêm `main`. Nên bật thêm Required reviewers, chọn tài khoản của anh: mỗi lần ký phải có anh bấm duyệt.
 4. Trong môi trường đó thêm hai secret: `TV_KEYSTORE_B64` (nội dung `TV_KEYSTORE_B64.txt`) và `TV_KEYSTORE_PASS` (nội dung `TV_KEYSTORE_PASS.txt`).
 5. Thêm `chung-thu.txt` vào gốc kho, nhánh `main`. Tệp chỉ có vân tay SHA-256 của khóa, công khai được. Công cụ tạo khóa mở sẵn trang GitHub đã điền nội dung.
 
