@@ -1,6 +1,9 @@
-# 0.2.1
-- Bản thử nghiệm đầu tiên phát hành công khai cho Windows và Android, có thể còn lỗi.
-- Ứng dụng đổi tên thành Vivuzo Play, có biểu tượng mới. Nhạc vẫn nằm ở thư mục Trong Veo như trước.
-- Nghe nhạc lossless trên máy, NAS và thư mục Google Drive công khai trong một thư viện.
-- Tải nhạc từ liên kết, tự giải nén, tạm dừng rồi tải tiếp.
-- Lời bài hát chạy theo nhạc, cân âm 10 dải, hẹn giờ tắt, radio các nước, 9 kiểu màn hình Đang phát.
+# 0.2.2
+- Bản thử nghiệm, có thể còn lỗi. Nhạc và dữ liệu trên máy được giữ nguyên khi cập nhật.
+- Bìa album có nhãn chất lượng, ví dụ FLAC 24/96. Trên máy tính, rê chuột vào bìa để phát ngay cả album.
+- Danh sách bài trên máy tính có ảnh bìa nhỏ cạnh tên bài.
+- Thêm nút tắt tiếng cạnh thanh âm lượng trên máy tính.
+- Bài đã thích hiện hình trái tim tô đặc, dễ nhận ra hơn.
+- Phần chọn màu nền trong Cài đặt có ô màu mẫu để xem trước.
+- Thanh phát nhạc gọn hơn khi thu hẹp cửa sổ.
+- Thêm liên kết tới vivuzo.com, nơi có các ứng dụng khác của Vivuzo.
