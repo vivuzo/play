@@ -1,5 +1,7 @@
 # Trong Veo: chỉ dẫn cho agent
 
+Xem [AGENTS.md](AGENTS.md) để phân công, bàn giao và soát chéo với Codex.
+
 Gom và nghe nhạc lossless cho Windows (Electron) và Android (Java, Media3). Giao diện `ui/` dùng chung.
 
 | Phần | Ở đâu |
